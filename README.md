@@ -31,7 +31,7 @@ Arguments:
 - `--pdf` - Path to the PDF statement to parse.
 - `--output` - Output file path (extension decides format: `.csv`, `.pkl`, `.pickle`, `.parquet`).
 - `--min-cols` - Minimum number of columns required for a detected table to be considered valid.
-- `--min-rows` - Minimum number of rows required for a detected table to be considered valid.
+- `--min-rows` - Minimum number of rows required for a detected table to be considered valid (default: 1).
 - `--require-header` - Values that must appear (in order) on the first table's header (default: `Дата Сумма Операция Детали`). Pass `NONE` to disable this guard.
 
 ## Browser Usage (HTML/JS)

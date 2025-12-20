@@ -207,7 +207,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--min-rows",
         type=int,
-        default=3,
+        default=1,
         help="Minimum number of rows required for a detected table to be considered valid.",
     )
     parser.add_argument(
