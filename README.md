@@ -34,6 +34,19 @@ Arguments:
 - `--min-rows` - Minimum number of rows required for a detected table to be considered valid.
 - `--require-header` - Values that must appear (in order) on the first table's header (default: `Дата Сумма Операция Детали`). Pass `NONE` to disable this guard.
 
+## Browser Usage (HTML/JS)
+
+A lightweight browser parser lives in `web/` and produces a CSV without Python. It uses `pdf.js` from a CDN.
+
+Steps:
+
+1. Open `web/index.html` in a browser.
+2. Select a PDF statement.
+3. Adjust parsing settings if needed and click **Parse PDF**.
+4. Download the CSV.
+
+If the table is not detected, try tweaking **Row tolerance** and **Column gap** to better match the statement layout.
+
 ## Docker Usage
 
 Build the image (from repo root):
