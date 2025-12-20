@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kaspi Gold Statement Parser (Browser)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Kaspi Gold Parser</p>
+          <h1>Extract operations to CSV in the browser</h1>
+          <p class="lede">
+            Load a Kaspi Gold PDF statement, detect the operations table, and export
+            the rows as a CSV. Parsing happens locally in your browser.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="field">
+            <label for="pdf-file">Statement PDF</label>
+            <input id="pdf-file" type="file" accept="application/pdf" />
+          </div>
+          <div class="field">
+            <label for="required-header">Required header (comma separated, optional)</label>
+            <input
+              id="required-header"
+              type="text"
+              placeholder="Date, Operation, Amount, Balance"
+            />
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="min-cols">Min columns</label>
+              <input id="min-cols" type="number" min="1" value="4" />
+            </div>
+            <div class="field">
+              <label for="min-rows">Min rows</label>
+              <input id="min-rows" type="number" min="1" value="1" />
+            </div>
+            <div class="field">
+              <label for="row-tolerance">Row tolerance</label>
+              <input id="row-tolerance" type="number" min="1" value="3" />
+            </div>
+            <div class="field">
+              <label for="column-gap">Column gap</label>
+              <input id="column-gap" type="number" min="1" value="12" />
+            </div>
+          </div>
+          <button id="parse-btn" type="button">Parse PDF</button>
+          <p id="status" class="status">Choose a PDF to get started.</p>
+          <div class="actions">
+            <button id="download-btn" type="button" disabled>Download CSV</button>
+            <span id="row-count" class="row-count">No rows yet.</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="preview">
+        <div class="preview-header">
+          <h2>Preview</h2>
+          <p>First 25 rows from the detected operations table.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="preview-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

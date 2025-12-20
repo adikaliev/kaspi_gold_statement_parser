@@ -47,6 +47,10 @@ Steps:
 
 If the table is not detected, try tweaking **Row tolerance** and **Column gap** to better match the statement layout.
 
+## GitHub Pages
+
+The browser app is also available from the repo root (`index.html`, `app.js`, `styles.css`) so GitHub Pages can serve it directly.
+
 ## Docker Usage
 
 Build the image (from repo root):
